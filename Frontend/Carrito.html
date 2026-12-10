@@ -1,0 +1,412 @@
+<!-- Luis angel Pimentel 2024-2573 -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi carrito de compras</title>
+    <link rel="stylesheet" href="carrito.css">
+</head>
+
+<style>
+ /* Aqui van Los Estilos */
+</style>
+
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Mi tienda</h1>
+
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="Buscar productos.html">Productos</a>
+                <a href="carrito.html" class="active">Mi carrito</a>
+                <a href="mis-pedidos.html" class="mis-pedidos">Mis pedidos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="cart-section">
+
+            <h2>Carrito de compras</h2>
+            <p>Revisa los productos que has agregado a tu carrito.</p>
+
+            <div class="cart-layout">
+
+                <div class="cart-products">
+
+                    <div id="lista-carrito">
+
+                        <!-- aqui se incertaran los Productos -->
+
+                    </div>
+
+                    <div id="carrito-vacio" hidden>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Agrega productos para comenzar tu compra.</p>
+                        <a href="Buscar productos.html" class="btn-primary">
+                            Ver productos
+                        </a>
+                    </div>
+
+                </div>
+
+                <aside class="cart-summary">
+
+                    <h3>Resumen de compra</h3>
+
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">RD$ 0.00</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Envío:</span>
+                        <span id="costo-envio">Por calcular</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-row total">
+                        <strong>Total:</strong>
+                        <strong id="total">RD$ 0.00</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="btn-realizar-pedido"
+                        class="btn-primary">
+                        Realizar pedido
+                    </button>
+
+                    <a href="Buscar productos.html" class="btn-secondary">
+                        Seguir comprando
+                    </a>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Mi tienda - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="carrito.js"></script>
+
+    <script>
+        
+
+// CONFIGURACIÓN DEL CARRITO
+
+
+const CLAVE_CARRITO = "carrito";
+
+// Obtener el carrito guardado
+function obtenerCarrito() {
+    return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
+}
+
+// Guardar el carrito
+function guardarCarrito(carrito) {
+    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+}
+
+// Formatear precios en pesos dominicanos
+function formatoPrecio(precio) {
+    return new Intl.NumberFormat("es-DO", {
+        style: "currency",
+        currency: "DOP"
+    }).format(precio);
+}
+
+
+// AGREGAR PRODUCTOS
+
+
+// Esta función también podrá utilizarse desde el catálogo
+function agregarAlCarrito(producto) {
+    if (
+        !producto ||
+        !producto.id ||
+        !producto.nombre ||
+        !Number.isFinite(Number(producto.precio)) ||
+        Number(producto.precio) <= 0
+    ) {
+        alert("Los datos del producto no son válidos.");
+        return;
+    }
+
+    const carrito = obtenerCarrito();
+
+    const existente = carrito.find(
+        item => item.id === String(producto.id)
+    );
+
+    const stock = Number(producto.stock);
+
+    if (existente) {
+        if (
+            Number.isFinite(stock) &&
+            existente.cantidad >= stock
+        ) {
+            alert("No hay más unidades disponibles.");
+            return;
+        }
+
+        existente.cantidad++;
+    } else {
+        if (Number.isFinite(stock) && stock < 1) {
+            alert("Este producto no tiene existencias.");
+            return;
+        }
+
+        carrito.push({
+            id: String(producto.id),
+            nombre: producto.nombre,
+            precio: Number(producto.precio),
+            imagen: producto.imagen || "",
+            stock: Number.isFinite(stock) ? stock : null,
+            cantidad: 1
+        });
+    }
+
+    guardarCarrito(carrito);
+    mostrarCarrito();
+
+    alert("Producto agregado al carrito.");
+}
+
+
+// MOSTRAR PRODUCTOS
+
+
+function mostrarCarrito() {
+    const lista = document.getElementById("lista-carrito");
+    const carritoVacio = document.getElementById("carrito-vacio");
+    const subtotalElemento = document.getElementById("subtotal");
+    const totalElemento = document.getElementById("total");
+    const botonPedido = document.getElementById("btn-realizar-pedido");
+
+    if (!lista) return;
+
+    const carrito = obtenerCarrito();
+
+    lista.replaceChildren();
+
+    if (carrito.length === 0) {
+        carritoVacio.hidden = false;
+        lista.hidden = true;
+        subtotalElemento.textContent = formatoPrecio(0);
+        totalElemento.textContent = formatoPrecio(0);
+        botonPedido.disabled = true;
+        return;
+    }
+
+    carritoVacio.hidden = true;
+    lista.hidden = false;
+    botonPedido.disabled = false;
+
+    carrito.forEach(producto => {
+
+        const articulo = document.createElement("article");
+        articulo.className = "cart-item";
+
+        const imagen = document.createElement("img");
+        imagen.src = producto.imagen || "https://placehold.co/100x100?text=Producto";
+        imagen.alt = producto.nombre;
+
+        const informacion = document.createElement("div");
+        informacion.className = "cart-item-info";
+
+        const nombre = document.createElement("h3");
+        nombre.textContent = producto.nombre;
+
+        const precio = document.createElement("p");
+        precio.textContent = "Precio: " + formatoPrecio(producto.precio);
+
+        const cantidadControl = document.createElement("div");
+        cantidadControl.className = "quantity-control";
+
+        const disminuir = document.createElement("button");
+        disminuir.type = "button";
+        disminuir.textContent = "-";
+        disminuir.setAttribute("aria-label", "Disminuir cantidad");
+        disminuir.addEventListener("click", () => {
+            cambiarCantidad(producto.id, -1);
+        });
+
+        const cantidad = document.createElement("span");
+        cantidad.textContent = producto.cantidad;
+
+        const aumentar = document.createElement("button");
+        aumentar.type = "button";
+        aumentar.textContent = "+";
+        aumentar.setAttribute("aria-label", "Aumentar cantidad");
+        aumentar.addEventListener("click", () => {
+            cambiarCantidad(producto.id, 1);
+        });
+
+        cantidadControl.append(disminuir, cantidad, aumentar);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.className = "btn-remove";
+        eliminar.textContent = "Eliminar";
+        eliminar.addEventListener("click", () => {
+            eliminarProducto(producto.id);
+        });
+
+        informacion.append(nombre, precio, cantidadControl, eliminar);
+
+        articulo.append(imagen, informacion);
+
+        lista.appendChild(articulo);
+    });
+
+    calcularTotal();
+}
+
+// CAMBIAR CANTIDADES
+
+
+function cambiarCantidad(id, cambio) {
+    const carrito = obtenerCarrito();
+
+    const producto = carrito.find(item => item.id === id);
+
+    if (!producto) return;
+
+    const nuevaCantidad = producto.cantidad + cambio;
+
+    if (nuevaCantidad < 1) {
+        eliminarProducto(id);
+        return;
+    }
+
+    if (
+        producto.stock !== null &&
+        nuevaCantidad > producto.stock
+    ) {
+        alert("No hay suficiente stock disponible.");
+        return;
+    }
+
+    producto.cantidad = nuevaCantidad;
+
+    guardarCarrito(carrito);
+    mostrarCarrito();
+}
+
+// ELIMINAR PRODUCTOS
+
+function eliminarProducto(id) {
+    const carrito = obtenerCarrito();
+
+    const nuevoCarrito = carrito.filter(
+        producto => producto.id !== id
+    );
+
+    guardarCarrito(nuevoCarrito);
+    mostrarCarrito();
+}
+
+
+// CALCULAR TOTAL
+
+
+function calcularTotal() {
+    const carrito = obtenerCarrito();
+
+    const subtotal = carrito.reduce(
+        (acumulado, producto) => {
+            return acumulado + producto.precio * producto.cantidad;
+        },
+        0
+    );
+
+    document.getElementById("subtotal").textContent =
+        formatoPrecio(subtotal);
+
+    document.getElementById("total").textContent =
+        formatoPrecio(subtotal);
+}
+
+// REALIZAR PEDIDO
+
+
+async function realizarPedido() {
+    const carrito = obtenerCarrito();
+
+    if (carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+    }
+
+    const usuarioId = "650000000000000000000010";
+
+    const productos = carrito.map(producto => ({
+        productoId: producto.id,
+        cantidad: producto.cantidad
+    }));
+
+    try {
+        const respuesta = await fetch("http://localhost:3000/pedidos", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                usuarioId,
+                productos
+            })
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            alert(resultado.mensaje || "No se pudo realizar el pedido.");
+            return;
+        }
+
+        alert("¡Pedido realizado correctamente!");
+
+        localStorage.removeItem("carrito");
+
+        mostrarCarrito();
+
+        console.log("Pedido registrado:", resultado.pedido);
+
+    } catch (error) {
+        console.error("Error al realizar el pedido:", error);
+        alert("No se pudo conectar con el servidor.");
+    }
+}
+
+
+// INICIALIZAR CARRITO
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    mostrarCarrito();
+
+    const botonPedido = document.getElementById(
+        "btn-realizar-pedido"
+    );
+
+    botonPedido.addEventListener("click", realizarPedido);
+
+});
+
+    </script>
+
+</body>
+</html>
