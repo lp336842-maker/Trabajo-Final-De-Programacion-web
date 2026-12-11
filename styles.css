@@ -1,0 +1,97 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #0f0f23; }
+
+/* HEADER */
+header {
+    background: #0f0f23; color: white;
+    padding: 15px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.logo { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; }
+.logo-icon {
+    background: linear-gradient(135deg, #7b2ff7, #2f7bff);
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; font-weight: 900;
+}
+header nav { display: flex; gap: 25px; }
+header nav a { color: #bbb; text-decoration: none; font-size: 14px; }
+header nav a.active { color: white; font-weight: bold; }
+.header-acciones { display: flex; gap: 10px; }
+.btn-admin { background: #2a2a4a; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; }
+.btn-carrito-header { background: #2a2a4a; color: white; border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; }
+
+/* MAIN */
+main { background: #f8f9ff; padding: 30px 40px; min-height: 85vh; }
+main h2 { font-size: 28px; }
+.subtitulo { color: #666; font-size: 14px; margin: 5px 0 20px 0; }
+
+/* BUSCADOR + ORDENAR */
+.buscador { display: flex; gap: 12px; margin-bottom: 15px; }
+.buscador input { flex: 1; padding: 12px 15px; border: 1px solid #ddd; border-radius: 10px; background: white; }
+.buscador select { padding: 12px; border: 1px solid #ddd; border-radius: 10px; background: white; }
+
+/* FILTROS */
+.filtros { display: flex; gap: 8px; margin-bottom: 10px; }
+.filtro { background: white; border: 1px solid #ddd; padding: 7px 16px; border-radius: 20px; cursor: pointer; font-size: 13px; }
+.filtro.active { background: #0f0f23; color: white; border-color: #0f0f23; }
+#resultadoTexto { font-size: 13px; color: #666; margin-bottom: 15px; }
+
+/* TARJETAS */
+.productos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.tarjeta { background: white; border-radius: 16px; overflow: hidden; border: 1px solid #eee; padding-bottom: 15px; }
+.tarjeta img { width: 100%; height: 190px; object-fit: contain; background: #f8f9ff; padding: 12px; cursor: pointer; }
+.tarjeta-contenido { padding: 0 15px; }
+.badge-cat { background: #eef2ff; color: #4a00e0; font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: bold; }
+.tarjeta h3 { font-size: 15px; margin: 8px 0 4px 0; }
+.tarjeta .desc { font-size: 12px; color: #666; min-height: 32px; }
+.tarjeta .precio { font-size: 17px; font-weight: 800; margin: 8px 0 3px 0; }
+.stock { font-size: 12px; color: #22c55e; font-weight: 600; }
+.stock.agotado { color: #ef4444; }
+.tarjeta button { width: calc(100% - 30px); margin: 12px 15px 0 15px; padding: 10px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; }
+.btn-carrito { background: linear-gradient(90deg, #2f7bff, #7b2ff7); color: white; }
+
+/* PAGINACION */
+.paginacion { display: flex; justify-content: center; gap: 6px; margin-top: 30px; }
+.paginacion button { width: 32px; height: 32px; border: 1px solid #ddd; background: white; border-radius: 8px; cursor: pointer; }
+.paginacion button.active { background: #0f0f23; color: white; }
+
+/* DETALLE - IMAGEN 2 */
+.volver { color: #666; text-decoration: none; font-size: 14px; display: block; margin-bottom: 20px; }
+.detalle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: white; padding: 30px; border-radius: 16px; }
+.detalle-grid img { width: 100%; border-radius: 16px; background: #f8f9ff; }
+.breadcrumb { font-size: 12px; color: #888; }
+.detalle-info h2 { font-size: 28px; margin: 8px 0; }
+.estrellas { color: #f59e0b; font-size: 14px; }
+.detalle-info .precio-grande { font-size: 26px; font-weight: 800; margin: 15px 0; }
+.cantidad { display: flex; align-items: center; gap: 10px; margin: 15px 0; }
+.cantidad button { width: 32px; height: 32px; border: 1px solid #ddd; background: white; border-radius: 8px; cursor: pointer; font-size: 18px; }
+.btn-comprar { background: #0f0f23; color: white; padding: 12px 20px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
+.btn-agregar-detalle { background: linear-gradient(90deg, #2f7bff, #7b2ff7); color: white; padding: 12px 20px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
+.especs { margin-top: 20px; background: #f8f9ff; padding: 15px; border-radius: 12px; }
+.especs p { font-size: 13px; margin: 5px 0; }
+
+/* ADMIN */
+#admin { background: white; padding: 25px; border-radius: 16px; }
+form { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+form input, form textarea, form select { padding: 12px; border: 1px solid #ddd; border-radius: 10px; }
+form button { padding: 12px; background: linear-gradient(90deg, #2f7bff, #7b2ff7); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+.item-admin { display: flex; justify-content: space-between; align-items: center; background: #f8f9ff; padding: 12px; margin: 8px 0; border-radius: 10px; }
+.item-admin button { padding: 7px 12px; border: none; border-radius: 20px; cursor: pointer; margin-left: 5px; }
+.btn-editar { background: #ffc107; } .btn-eliminar { background: #ff3b30; color: white; }
+footer { text-align: center; padding: 20px; background: #0f0f23; color: white; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .productos-grid { grid-template-columns: repeat(2, 1fr); }
+    .detalle-grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; gap: 10px; }
+}
+.hero { background: linear-gradient(135deg, #0f0f23, #4a00e0, #2f7bff); color: white; padding: 40px; border-radius: 16px; text-align: center; margin-bottom: 30px; }
+.hero h1 { font-size: 32px; }
+.hero p { margin: 10px 0 20px 0; color: #ddd; }
+.btn-hero { background: white; color: #4a00e0; border: none; padding: 12px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; margin: 5px; }
+.btn-hero-outline { background: transparent; color: white; border: 2px solid white; padding: 10px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; margin: 5px; }
+.categorias-inicio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; }
+.card-cat { background: white; padding: 25px; border-radius: 16px; text-align: center; cursor: pointer; border: 1px solid #eee; }
+.card-cat:hover { border-color: #7b2ff7; }
+.banner-oferta { background: #eef2ff; padding: 20px; border-radius: 16px; text-align: center; margin-top: 30px; }

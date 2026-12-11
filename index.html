@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaTech - Catálogo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- HEADER IDENTICO A LA IMAGEN -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">N</span>
+            <span>NexaTech</span>
+        </div>
+        <nav>
+    <a href="#" onclick="irInicio(this)">Inicio</a>
+    <a href="#" class="active" onclick="irCatalogo(this)">Catálogo</a>
+    <a href="#" onclick="irOfertas(this)">Ofertas</a>
+    <a href="#" onclick="irCuenta(this)">Mi Cuenta</a>
+</nav>
+       <div class="paginacion">
+    <button onclick="cambiarPagina(1)">‹</button>
+    <button id="pag1" class="active" onclick="cambiarPagina(1)">1</button>
+    <button id="pag2" onclick="cambiarPagina(2)">2</button>
+    <button onclick="cambiarPagina(2)">›</button>
+</div>
+    </header>
+
+    <main>
+        <!-- CATALOGO - IMAGEN 1 -->
+         <!-- INICIO - Página de bienvenida -->
+<section id="inicio" style="display: none;">
+    <div class="hero">
+        <h1>Bienvenido a <span style="color: #7b2ff7;">NexaTech</span></h1>
+        <p>La mejor tecnología al mejor precio en República Dominicana</p>
+        <button class="btn-hero" onclick="irCatalogo(document.querySelector('nav a:nth-child(2)'))">Ver Catálogo →</button>
+        <button class="btn-hero-outline" onclick="irOfertas()">Ver Ofertas 🔥</button>
+    </div>
+
+    <h2>🔥 Productos Destacados</h2>
+    <p class="subtitulo">Los más vendidos esta semana</p>
+    <div id="destacados" class="productos-grid"></div>
+
+    <h2 style="margin-top: 30px;">📱 Compra por Categoría</h2>
+    <div class="categorias-inicio">
+        <div class="card-cat" onclick="irCatalogoYFiltrar('Celulares')">
+            <h3>📱 Celulares</h3>
+            <p>3 productos</p>
+        </div>
+        <div class="card-cat" onclick="irCatalogoYFiltrar('Computadoras')">
+            <h3>💻 Computadoras</h3>
+            <p>3 productos</p>
+        </div>
+        <div class="card-cat" onclick="irCatalogoYFiltrar('Accesorios')">
+            <h3>🎧 Accesorios</h3>
+            <p>2 productos</p>
+        </div>
+    </div>
+
+    <div class="banner-oferta">
+        <h3>🚚 Envío Gratis en Santo Domingo</h3>
+        <p>En compras mayores a RD$ 5,000 • Garantía 1 año • Devolución 30 días</p>
+    </div>
+</section>
+        <section id="catalogo">
+            <h2>Catálogo de Productos</h2>
+            <p class="subtitulo">Explora nuestra amplia selección de tecnología de última generación</p>
+
+            <!-- Buscador -->
+            <div class="buscador">
+                <input type="text" id="buscarInput" placeholder="🔍 Buscar productos..." onkeyup="buscarProductos()">
+                <select id="ordenar" onchange="ordenarProductos()">
+                    <option value="">Ordenar por: Destacados</option>
+                    <option value="menor">Precio: Menor a Mayor</option>
+                    <option value="mayor">Precio: Mayor a Menor</option>
+                    <option value="nombre">Nombre A-Z</option>
+                </select>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filtros">
+                <button class="filtro active" data-cat="" onclick="filtrarCategoria('', this)">Todos</button>
+                <button class="filtro" data-cat="Celulares" onclick="filtrarCategoria('Celulares', this)">Celulares</button>
+                <button class="filtro" data-cat="Computadoras" onclick="filtrarCategoria('Computadoras', this)">Computadoras</button>
+                <button class="filtro" data-cat="Accesorios" onclick="filtrarCategoria('Accesorios', this)">Accesorios</button>
+            </div>
+            <p id="resultadoTexto">Mostrando 8 productos</p>
+
+            <!-- Productos -->
+            <div id="listaProductos" class="productos-grid"></div>
+
+            <!-- Paginación -->
+            <div class="paginacion">
+                <button>‹</button>
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>...</button>
+                <button>›</button>
+            </div>
+        </section>
+
+        <!-- DETALLE - IMAGEN 2 -->
+        <section id="detalle" style="display: none;">
+            <a href="#" onclick="volverCatalogo()" class="volver">← Volver al catálogo</a>
+            <div id="detalleProducto"></div>
+        </section>
+
+        <!-- PANEL ADMIN - Solo para tu tarea Integrante 2 -->
+        <section id="admin" style="display: none;">
+            <h2>Gestión de Productos - Administrador</h2>
+            <p class="subtitulo">Crear, editar y eliminar productos del catálogo</p>
+
+            <form id="formProducto">
+                <input type="hidden" id="productoId">
+                <input type="text" id="nombre" placeholder="Nombre del producto" required>
+                <textarea id="descripcion" placeholder="Descripción" required></textarea>
+                <input type="number" id="precio" placeholder="Precio (RD$)" step="0.01" min="0.01" required>
+                <select id="categoria" required>
+                    <option value="">Selecciona categoría</option>
+                    <option value="Celulares">Celulares</option>
+                    <option value="Computadoras">Computadoras</option>
+                    <option value="Accesorios">Accesorios</option>
+                </select>
+                <input type="number" id="stock" placeholder="Stock" min="0" required>
+                <input type="text" id="imagen" placeholder="URL de la imagen" required>
+                <button type="submit">Guardar Producto</button>
+                <button type="button" onclick="limpiarFormulario()">Limpiar</button>
+            </form>
+
+            <h3>Lista para administrar</h3>
+            <div id="listaAdmin"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>NexaTech © 2026 - Integrante 2: Productos y Catálogo</p>
+    </footer>
+
+    <script src="js/productos.js"></script>
+</body>
+</html>
