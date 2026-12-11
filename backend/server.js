@@ -3,6 +3,7 @@ const path = require("path");
 const express = require("express");
 const conectarDB = require("./config/database");
 const pedidoRoutes = require("./routers/pedidoRoutes");
+const authRoutes = require("./routers/authRoutes");
 
 const app = express();
 const PUERTO = process.env.PORT || 3000;
@@ -22,7 +23,7 @@ app.use((req, res, next) => {
 app.use(express.json());
 
 app.use("/pedidos", pedidoRoutes);
-
+app.use("/auth", authRoutes);
 app.use(express.static(path.join(__dirname, "..", "frontend")));
 
 app.use((req, res) => {
