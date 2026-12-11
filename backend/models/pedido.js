@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const itemSchema = new mongoose.Schema({
@@ -7,22 +6,15 @@ const itemSchema = new mongoose.Schema({
         ref: "Producto",
         required: true
     },
-    nombre: {
-        type: String,
-        required: true
-    },
-    precio: {
-        type: Number,
-        required: true,
-        min: 0.01
-    },
+    nombre: { type: String, required: true, trim: true },
+    precio: { type: Number, required: true, min: 0.01 },
     cantidad: {
         type: Number,
         required: true,
         min: 1,
         validate: {
             validator: Number.isInteger,
-            message: "La cantidad debe ser un número entero"
+            message: "La cantidad debe ser un numero entero"
         }
     }
 });
@@ -41,27 +33,24 @@ const pedidoSchema = new mongoose.Schema({
             message: "El pedido debe contener al menos un producto"
         }
     },
-    total: {
-        type: Number,
-        default: 0,
-        min: 0
-    },
+    moneda: { type: String, enum: ["DOP", "USD"], default: "DOP" },
+    total: { type: Number, default: 0, min: 0 },
     estado: {
         type: String,
-        enum: ["pendiente", "enviado", "entregado"],
+        enum: ["pendiente", "confirmado", "procesando", "enviado", "entregado", "cancelado"],
         default: "pendiente"
-    },
-    fecha: {
-        type: Date,
-        default: Date.now
     }
-});
+}, { timestamps: true });
 
 pedidoSchema.pre("validate", function () {
-    this.total = this.items.reduce(
-        (suma, item) => suma + item.precio * item.cantidad,
+    const suma = this.items.reduce(
+        (acumulado, item) => acumulado + item.precio * item.cantidad,
         0
     );
+    this.total = Math.round(suma * 100) / 100;
 });
+
+pedidoSchema.index({ usuario: 1, createdAt: -1 });
+pedidoSchema.index({ estado: 1 });
 
 module.exports = mongoose.model("Pedido", pedidoSchema);

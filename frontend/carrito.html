@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi carrito de compras</title>
+    <link rel="stylesheet" href="carrito.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Nexatech</h1>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="carrito.html" class="active">Mi carrito</a>
+                <a href="mis-pedidos.html">Mis pedidos</a>
+                <a href="admin-pedidos.html">Administración</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="cart-section">
+            <h2>Carrito de compras</h2>
+            <p>Revisa los productos que has agregado a tu carrito.</p>
+
+            <div class="cart-layout">
+                <div class="cart-products">
+                    <div id="lista-carrito"></div>
+
+                    <div id="carrito-vacio" hidden>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Agrega productos para comenzar tu compra.</p>
+                        <a href="productos.html" class="btn-primary">Ver productos</a>
+                    </div>
+                </div>
+
+                <aside class="cart-summary">
+                    <h3>Resumen de compra</h3>
+
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal"></span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Envío:</span>
+                        <span id="costo-envio">Por calcular</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-row total">
+                        <strong>Total:</strong>
+                        <strong id="total"></strong>
+                    </div>
+
+                    <button type="button" id="btn-realizar-pedido" class="btn-primary">Realizar pedido</button>
+                    <a href="productos.html" class="btn-secondary">Seguir comprando</a>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer"><p>Nexatech - Todos los derechos reservados</p></footer>
+    <script src="config.js"></script>
+    <script src="almacen.js"></script>
+    <script src="carrito.js"></script>
+</body>
+</html>

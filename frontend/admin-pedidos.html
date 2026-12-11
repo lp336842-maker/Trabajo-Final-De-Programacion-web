@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de pedidos</title>
+    <link rel="stylesheet" href="admin-pedidos.css">
+    <link rel="icon" type="image/x-icon" href="Logo de lapagina.png">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Nexatech</h1>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="carrito.html">Mi carrito</a>
+                <a href="mis-pedidos.html">Mis pedidos</a>
+                <a href="admin-pedidos.html" class="active">Administración</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Administración de pedidos</h2>
+        <p class="intro">Consulta todos los pedidos y cambia su estado.</p>
+
+        <div class="acceso" id="acceso">
+            <input id="clave-admin" type="password" placeholder="Clave de administrador" aria-label="Clave de administrador">
+            <button id="btn-entrar" type="button">Entrar</button>
+        </div>
+
+        <div class="filtros" id="filtros" hidden>
+            <select id="filtro-estado" aria-label="Filtrar por estado">
+                <option value="">Todos los estados</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="procesando">Procesando</option>
+                <option value="enviado">Enviado</option>
+                <option value="entregado">Entregado</option>
+                <option value="cancelado">Cancelado</option>
+            </select>
+            <button id="btn-actualizar" type="button">Actualizar</button>
+            <button id="btn-salir" type="button">Salir</button>
+        </div>
+
+        <div id="mensaje" role="status"></div>
+        <section id="lista-pedidos" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer"><p>Nexatech - Todos los derechos reservados</p></footer>
+    <script src="config.js"></script>
+    <script src="admin-pedidos.js"></script>
+</body>
+</html>

@@ -1,17 +1,19 @@
-// este es el codigo de conneccion
-
-
+require("dotenv").config();
 const mongoose = require("mongoose");
 
 const conectarDB = async () => {
-    try {
-        await mongoose.connect(
-            "mongodb://127.0.0.1:27017/sistema_pedidos"
-        );
+    const uri = process.env.MONGODB_URI;
 
-        console.log("MongoDB conectado correctamente");
+    if (!uri) {
+        console.error("Falta MONGODB_URI en el archivo .env");
+        process.exit(1);
+    }
+
+    try {
+        await mongoose.connect(uri, { serverSelectionTimeoutMS: 15000 });
+        console.log("MongoDB Atlas conectado correctamente");
     } catch (error) {
-        console.error("Error al conectar con MongoDB:", error.message);
+        console.error("Error de conexion con Atlas:", error.message);
         process.exit(1);
     }
 };

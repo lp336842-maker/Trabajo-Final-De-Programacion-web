@@ -1,6 +1,6 @@
-// Luis Angel Pimentel Clase 2024-2573
 const express = require("express");
 const router = express.Router();
+const soloAdmin = require("../middleware/soloAdmin");
 
 const {
     crearPedido,
@@ -10,11 +10,8 @@ const {
 } = require("../controllers/pedidoController");
 
 router.post("/", crearPedido);
-
 router.get("/mis-pedidos", listarMisPedidos);
-
-router.get("/", listarTodosLosPedidos);
-
-router.put("/:id/estado", cambiarEstadoPedido);
+router.get("/", soloAdmin, listarTodosLosPedidos);
+router.put("/:id/estado", soloAdmin, cambiarEstadoPedido);
 
 module.exports = router;

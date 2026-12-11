@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos tecnológicos | Nexatech</title>
+    <link rel="stylesheet" href="productos.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Nexatech</h1>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html" class="active">Productos</a>
+                <a href="carrito.html">Mi carrito</a>
+                <a href="mis-pedidos.html">Mis pedidos</a>
+                <a href="admin-pedidos.html">Administración</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="catalog-heading">
+            <h2>Catálogo de tecnología</h2>
+            <p>Celulares, laptops, tablets y accesorios tecnológicos.</p>
+            <div class="catalog-filters">
+                <input id="buscador" type="search" placeholder="Buscar por nombre o descripción..." aria-label="Buscar productos">
+                <select id="filtro-categoria" aria-label="Filtrar por categoría">
+                    <option value="">Todas las categorías</option>
+                    <option value="smartphones">Celulares</option>
+                    <option value="laptops">Laptops</option>
+                    <option value="tablets">Tablets</option>
+                    <option value="mobile-accessories">Accesorios tecnológicos</option>
+                </select>
+            </div>
+        </section>
+        <p id="estado-carga" role="status">Cargando productos...</p>
+        <section id="catalogo-productos" class="product-grid" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer"><p>Nexatech - Todos los derechos reservados</p></footer>
+    <script src="config.js"></script>
+    <script src="almacen.js"></script>
+    <script src="productos.js"></script>
+</body>
+</html>

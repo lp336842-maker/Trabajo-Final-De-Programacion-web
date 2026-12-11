@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos</title>
+    <link rel="stylesheet" href="mis-pedidos.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Nexatech</h1>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="carrito.html">Mi carrito</a>
+                <a href="mis-pedidos.html" class="active">Mis pedidos</a>
+                <a href="admin-pedidos.html">Administración</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Mis pedidos</h2>
+        <p class="intro">Consulta tus compras, los productos y el estado de cada pedido.</p>
+        <div class="toolbar"><button id="btn-actualizar" type="button">Actualizar historial</button></div>
+        <div id="mensaje" role="status"></div>
+        <section id="lista-pedidos" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer"><p>Nexatech - Todos los derechos reservados</p></footer>
+    <script src="config.js"></script>
+    <script src="mis-pedidos.js"></script>
+</body>
+</html>
